@@ -1,25 +1,20 @@
-// The Moon finally answers back, written to /output/entry.txt.
-// Node 22, standard library only; MAKEFUN_OUTPUT_DIR stands in for /output
-// outside the grader. The output is byte-identical on every run.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// The moon finally writes back — one reply, saved as a text file.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const LINE =
-  "I've heard every wish, every howl, and every 2 AM promise to 'start Monday.' I'm still here. You're still not. But sure, keep looking up.";
+const reply =
+  "The moon finally replied: 'Stop texting me at 3 a.m. — I have tides to run.'";
 
-// The competition gate for this entry: 1 to 240 characters.
-const LIMIT = 240;
-
-function checkEntry(line: string, limit: number): void {
-  if (line.length < 1 || line.length > limit) {
-    console.error(`entry must be 1 to ${limit} characters`);
-    process.exit(1);
-  }
+function screenReply(text: string): void {
+  if (!text.includes("moon")) throw new Error("the reply has to come from the moon");
+  if (text.trim().split(/\s+/).length < 6) throw new Error("the moon had more to say than that");
+  if (/\r|\n/.test(text)) throw new Error("the moon answers in one line");
 }
 
-checkEntry(LINE, LIMIT);
+screenReply(reply);
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), LINE, 'utf8');
-// Deliberately no trailing newline: entry.txt holds only the Moon's reply itself, nothing extra.
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), Buffer.from(reply, "utf8"));
+
+// Closing note: the moon has switched its phone to silent.
